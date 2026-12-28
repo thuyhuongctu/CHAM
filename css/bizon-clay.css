@@ -1,0 +1,573 @@
+/* ============================================================================
+   BizOn Clay — hệ thống thiết kế đất sét (Claymorphism) dùng chung
+   Nạp SAU css/bizon-clay-fonts.css. Dùng cho các trang nội dung bản đất sét.
+   Bảng màu & hiệu ứng lấy từ HANDOFF.md (bản thiết kế đất sét 3D, song ngữ).
+   ========================================================================== */
+
+:root{
+  /* 02/12/2026: một thang chữ chung cho tiêu đề mục (h2) và đoạn dẫn ngay dưới tiêu đề ở mọi trang (trước đây h2 lệch 28–52 px, đoạn dẫn 13–17 px) */
+  --clay-fs-h2:clamp(28px,3.4vw,40px);--clay-fs-lead:16px;
+  /* Nền & bề mặt */
+  --clay-bg:#FBF4E8;        /* nền kem */
+  --clay-card:#FFFBF4;      /* thẻ */
+  --clay-tray:#F3E6CF;      /* khay chìm (nav, input) */
+  --clay-cream-deep:#FFF3DA;/* khối hero */
+  /* Mực & chữ */
+  --clay-ink:#033337;       /* mực chính */
+  --clay-ink-2:#24403F;
+  --clay-sub:#3E5A5C;       /* chữ phụ */
+  /* Teal / cam / nghệ */
+  --clay-teal:#006687;
+  --clay-teal-2:#1E7E8C;
+  --clay-orange:#E8762D;
+  --clay-gold:#FDA127;
+  --clay-accent:#B04F17;   /* 23/11/2026: #C2581B → #B04F17 để chữ cam đạt 4,5:1 trên nền kem (WCAG 1.4.3) */
+  /* Bộ màu đất sét phụ */
+  --clay-c1:#7FD3DC; --clay-c2:#FFD58A; --clay-c3:#F4B6C2; --clay-c4:#A9DCC4; --clay-c5:#D9F0F2;
+  /* Sắc nhạt hay dùng (nền thẻ phụ, ô đáp án) */
+  --clay-amber-soft:#FFE6B8; --clay-mint-soft:#DDF1E4; --clay-peach-soft:#FDE1CE;
+  /* Chân footer */
+  --clay-foot:#033337; --clay-foot-fg:#9CC9C9; --clay-foot-link:#FFD58A;
+
+  /* Font */
+  --clay-sans:'Be Vietnam Pro','BVP Fallback',system-ui,sans-serif;
+  --clay-head:'Plus Jakarta Sans','PJS Fallback',system-ui,sans-serif;
+  --clay-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* Bo góc */
+  --clay-r-sm:16px; --clay-r:22px; --clay-r-lg:28px; --clay-r-xl:36px; --clay-r-pill:999px;
+
+  /* Bóng đất sét */
+  --clay-shadow:inset 0 -9px 0 rgba(110,70,30,.08), inset 0 5px 0 #fff, 0 26px 36px -24px rgba(110,70,30,.5);
+  --clay-shadow-sm:inset 0 -6px 0 rgba(110,70,30,.07), 0 14px 22px -18px rgba(110,70,30,.5);
+  --clay-btn-shadow:inset 0 -5px 0 rgba(0,0,0,.16), inset 0 3px 0 rgba(255,255,255,.35);
+  --clay-tray-shadow:inset 0 3px 6px rgba(110,70,30,.18);
+  /* Chữ trên nền teal / cam (bản tối đổi sang chữ sẫm vì nền sáng lên) */
+  --clay-on-teal:#fff; --clay-on-orange:#1E1915; /* chữ tối trên cam: 5,86:1 (chữ trắng chỉ 2,97:1) */
+  /* Đặc tả 020, PR 3: nền «kính» trong của viên/nhãn đặt trên thẻ màu hay ảnh (trước viết cứng rgba(255,251,244,…) trong trang) */
+  --clay-glass:rgba(255,251,244,.85); --clay-glass-dac:rgba(255,251,244,.95);
+}
+
+/* === Aqua Splash 2027 (bắt đầu) – đặc tả 020, 04/12/2026 ===================
+   Áo mặc định mới: màu của năm 2027 PANTONE 14-4812 Aqua Splash (#85CED1 là giá trị gần đúng; mã chính thức chỉ có
+   trong Pantone Connect), cùng bộ đã chạy ở jemappellehuong.com. Chị chọn (04/12/2026): giữ cam nhận diện làm nhấn,
+   nên KHÔNG khai lại --clay-orange/--clay-gold/--clay-accent/--clay-c2..c4; giữ khối đất sét, chỉ đổi ánh bóng nâu
+   sang ánh xanh. Giao diện cũ là lựa chọn «Đất sét»: <html data-bang-mau="dat-set"> (js/bizon-boot.js gắn trước khi
+   vẽ) thì khối này tắt, trang về đúng :root ở trên. Game (data-default-lang="vi") và cảnh 3D ghi <html data-giu-mau>
+   giữ màu riêng. Bản tối Aqua: khối «bản tối» ngay sau luật «đất sét đêm».
+   Độ ưu tiên (0,4,1) thắng :root (0,1,0), không phải ép bằng cờ ưu tiên. --clay-teal-2 #237C81 (không phải #3C9DA2 của JMH):
+   chữ trắng trên nền ấy cần ≥ 4,5 (đo 4,92). scripts/build-clay-chrome.mjs chép khối này. */
+html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]):not([data-default-lang="vi"]):not([data-giu-mau]){
+  --clay-bg:#F2F9F9;--clay-card:#FFFFFF;--clay-tray:#E2F2F2;--clay-cream-deep:#E2F2F2;
+  --clay-ink:#0F2E30;--clay-ink-2:#1F4E51;--clay-sub:#4A6668;
+  --clay-teal:#0E6A6F;--clay-teal-2:#237C81;
+  --clay-c1:#85CED1;--clay-c5:#E2F2F2;--clay-mint-soft:#E2F2F2;
+  --clay-foot:#0F2E30;--clay-foot-fg:#A9DEE0;--clay-foot-link:#FFD58A;
+  --clay-shadow:inset 0 -9px 0 rgba(15,46,48,.06), inset 0 5px 0 #fff, 0 26px 36px -24px rgba(15,46,48,.35);
+  --clay-shadow-sm:inset 0 -6px 0 rgba(15,46,48,.05), 0 14px 22px -18px rgba(15,46,48,.35);
+  --clay-tray-shadow:inset 0 3px 6px rgba(15,46,48,.12);
+  --clay-glass:rgba(255,255,255,.85);--clay-glass-dac:rgba(255,255,255,.95);
+}
+/* === Aqua Splash 2027 (hết) === */
+
+/* --- Nền tảng --- */
+.clay{
+  margin:0;background:var(--clay-bg);color:var(--clay-ink);
+  font-family:var(--clay-sans);-webkit-font-smoothing:antialiased;
+  min-height:100vh;overflow-x:hidden;
+}
+.clay *{box-sizing:border-box}
+.clay a{color:var(--clay-teal);text-decoration:none}
+.clay a:hover{color:var(--clay-ink)}
+/* Nút dạng <a>: giữ chữ trắng, không bị quy tắc màu liên kết ở trên đè (đặc hiệu cao hơn) */
+.clay a.clay-btn,.clay a.clay-btn:hover{color:var(--clay-on-teal)}
+.clay a.clay-btn-orange,.clay a.clay-btn-orange:hover{color:var(--clay-on-orange)}
+.clay h1,.clay h2,.clay h3,.clay h4{font-family:var(--clay-head);font-weight:800;letter-spacing:-.02em;line-height:1.14;margin:0}
+/* Đặc tả 020, PR 4: tiêu đề chia dòng cân, đoạn văn không để một từ rớt xuống dòng cuối. :where giữ độ ưu tiên bằng 0,
+   luật riêng của từng trang vẫn thắng. Trình duyệt chưa hỗ trợ text-wrap thì bỏ qua, chữ vẫn ngắt như cũ. */
+.clay :where(h1,h2,h3,h4,figcaption,.clay-eyebrow){text-wrap:balance}
+.clay :where(p,li,dd,blockquote){text-wrap:pretty}
+.clay p{margin:0}
+.clay img{max-width:100%}
+.clay :focus-visible{outline:3px solid var(--clay-teal);outline-offset:2px}
+
+/* --- Vùng chứa --- */
+.clay-wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.clay-main{max-width:1080px;margin:0 auto;padding:0 24px}
+.clay-section{margin:28px 0 48px}
+
+/* --- Thẻ đất sét --- */
+.clay-card{background:var(--clay-card);border-radius:var(--clay-r-lg);box-shadow:var(--clay-shadow);padding:30px}
+.clay-card-sm{background:var(--clay-card);border-radius:var(--clay-r);box-shadow:var(--clay-shadow-sm);padding:20px 22px}
+.clay-pad{padding:30px}
+
+/* --- Nút --- */
+.clay-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;
+  padding:14px 20px;border-radius:20px;font-family:var(--clay-head);font-size:16px;font-weight:700;
+  background:var(--clay-teal);color:var(--clay-on-teal);
+  box-shadow:var(--clay-btn-shadow),0 14px 22px -12px rgba(0,102,135,.8);
+}
+.clay-btn:hover{color:var(--clay-on-teal)}
+.clay-btn:active{transform:translateY(2px)}
+.clay-btn-orange,.clay-btn-orange:hover{color:var(--clay-on-orange)}
+.clay-btn-orange{background:var(--clay-orange);box-shadow:var(--clay-btn-shadow),0 10px 18px -8px rgba(232,118,45,.7)}
+.clay-btn-pill{border-radius:var(--clay-r-pill)}
+
+/* --- Nhãn / chip --- */
+.clay-eyebrow{display:inline-flex;padding:7px 14px;border-radius:var(--clay-r-pill);background:var(--clay-card);color:#7A4A0E;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.07)}
+.clay-chip{display:inline-flex;padding:3px 10px;border-radius:var(--clay-r-pill);font-size:12px;font-weight:800}
+
+/* --- Ô nhập (khay chìm) --- */
+.clay-field{border:0;outline:none;border-radius:18px;padding:14px 16px;font:500 15px var(--clay-sans);color:var(--clay-ink);background:var(--clay-tray);box-shadow:inset 3px 4px 8px rgba(110,70,30,.18),inset -3px -3px 6px rgba(255,255,255,.7)}
+.clay-label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:var(--clay-ink-2)}
+
+/* --- Sóng sông (dải phân cách) --- */
+.clay-wave{height:30px;background:radial-gradient(circle at 30px 0,var(--clay-bg) 29px,transparent 30px) 0 0/60px 30px repeat-x}
+
+/* ============================================================================
+   Thanh điều hướng đất sét (bơm bởi js/bizon-clay-nav.js)
+   ========================================================================== */
+.cn-skip{position:fixed;left:12px;top:-80px;z-index:2147483002;padding:12px 16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;border-radius:999px;background:#033337;color:#FFF8EC !important;font-weight:800;font-size:16px;text-decoration:none;transition:top .2s}
+.cn-skip:focus{top:max(12px,env(safe-area-inset-top))}
+main[tabindex="-1"]:focus{outline:none}
+#clay-nav{position:sticky;top:0;z-index:50;max-width:1200px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 10px;background:var(--clay-bg);border-radius:0 0 28px 28px} /* dính sát mép trên: không để lộ nội dung cuộn phía trên thanh điều hướng */
+/* 05/12/2026 (đặc tả 022, PR 4): #clay-nav do bizon-clay-nav.js (defer) chèn vào đầu <body> sau lần vẽ đầu, đẩy cả trang xuống
+   (CLS tới 1,0). Giữ sẵn đúng chiều cao thanh menu (lề trên + thanh + 10 px lề dưới) cho tới khi menu vào trang (html.cn-on). */
+body.clay::before{content:"";display:block;height:calc(max(12px,env(safe-area-inset-top)) + 74px)}
+@media (min-width:1100px){ body.clay::before{height:calc(max(12px,env(safe-area-inset-top)) + 80px)} }
+html.cn-on body.clay::before{content:none}
+#clay-nav .cn-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:68px;padding:8px 10px 8px 20px;border-radius:var(--clay-r-pill);background:var(--clay-card);box-shadow:0 18px 30px -16px rgba(110,70,30,.35),inset 0 -6px 0 rgba(0,0,0,.05),inset 0 4px 0 rgba(255,255,255,.9)}
+#clay-nav .cn-brand{display:flex;align-items:center;min-height:44px;gap:0;color:var(--clay-ink);font-family:var(--clay-sans);font-weight:800;font-size:24px;letter-spacing:-.045em;line-height:1}
+#clay-nav .cn-brand .cn-o{position:relative;display:inline-block;width:.86em;height:.72em;border:.15em solid currentColor;border-radius:50%;margin:0 .02em 0 .04em}
+#clay-nav .cn-brand .cn-o::after{content:"";position:absolute;right:.06em;top:50%;width:.26em;height:.26em;margin-top:-.13em;border-radius:50%;background:var(--clay-gold)}
+#clay-nav .cn-links{justify-self:center;display:flex;gap:0;padding:5px;border-radius:var(--clay-r-pill);background:var(--clay-tray);box-shadow:var(--clay-tray-shadow);font-size:14px;font-weight:700;white-space:nowrap;max-width:100%}
+#clay-nav a[aria-current="page"]{color:var(--clay-teal);background:var(--clay-card);box-shadow:0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)}
+#clay-nav .cn-right{display:flex;align-items:center;gap:8px}
+#clay-nav .cn-lang{display:flex;padding:4px;border-radius:var(--clay-r-pill);background:var(--clay-tray);box-shadow:inset 0 3px 5px rgba(110,70,30,.18);font-size:12px;font-weight:800}
+#clay-nav .cn-lang button{border:0;cursor:pointer;min-height:40px;padding:7px 12px;border-radius:var(--clay-r-pill);font:inherit;background:transparent;color:var(--clay-sub)}
+#clay-nav .cn-lang button[aria-pressed="true"]{background:var(--clay-teal);color:var(--clay-on-teal);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 4px 8px -3px rgba(0,60,80,.5)}
+#clay-nav .cn-cta{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:11px 18px;border-radius:var(--clay-r-pill);background:var(--clay-orange);color:var(--clay-on-orange);font-family:var(--clay-head);font-size:16px;font-weight:700;box-shadow:var(--clay-btn-shadow),0 10px 18px -8px rgba(232,118,45,.7)}
+#clay-nav .cn-cta:hover{color:var(--clay-on-orange)}
+#clay-nav .cn-cta-s{display:none}
+@media (max-width:640px){ #clay-nav .cn-cta-l{display:none} #clay-nav .cn-cta-s{display:inline} }
+#clay-nav .cn-dlwrap{position:relative;flex:none}
+#clay-nav .cn-dl{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--clay-teal);color:var(--clay-on-teal);font:inherit;font-size:16px;line-height:1;cursor:pointer;box-shadow:var(--clay-btn-shadow),0 8px 14px -8px rgba(0,60,80,.7)}
+#clay-nav .cn-dl:hover{color:var(--clay-on-teal)}
+/* Nút sáng/tối (chỉ có trên trang web, xem bizon-clay-nav.js) */
+#clay-nav .cn-theme{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--clay-tray);color:var(--clay-ink);font:inherit;font-size:17px;line-height:1;cursor:pointer;box-shadow:var(--clay-tray-shadow)}
+#clay-nav .cn-dlmenu{position:absolute;right:0;top:calc(100% + 10px);z-index:20;display:flex;flex-direction:column;gap:2px;min-width:240px;padding:8px;border-radius:var(--clay-r);background:var(--clay-card);box-shadow:0 18px 30px -12px rgba(110,70,30,.5),inset 0 4px 0 rgba(255,255,255,.9)}
+#clay-nav .cn-dlmenu[hidden]{display:none}
+#clay-nav .cn-dlmenu a{padding:10px 12px;border-radius:var(--clay-r-sm);color:var(--clay-ink);font-size:14px;font-weight:700;white-space:nowrap}
+#clay-nav .cn-dlmenu a:hover{background:var(--clay-tray);color:var(--clay-teal)}
+@media (max-width:560px){
+  #clay-nav .cn-right{gap:6px}
+  /* Vùng chạm điện thoại (06/11/2026): giữ 40px, chỉ thu chữ */
+  #clay-nav .cn-dl,#clay-nav .cn-refresh,#clay-nav .cn-theme{width:40px;height:40px;font-size:15px}
+  #clay-nav .cn-cta{padding:11px 14px;font-size:15px}
+  #clay-nav .cn-dlmenu{right:-10px;min-width:220px;max-width:calc(100vw - 20px)}
+  #clay-nav .cn-dlmenu a{white-space:normal}
+}
+/* Hàng điều hướng thứ hai cho màn hình hẹp */
+/* Menu 5 nhóm thả xuống (đặc tả 017, 02/12/2026). Thay cho 10 mục phẳng (và hàng 2 của #1281): 5 nút nhóm vừa một hàng
+   từ 821 px; mỗi nút mở một bảng trang con có một dòng mô tả. Mẫu «disclosure»: button + aria-expanded, không dùng role menu. */
+/* 06/12/2026: nút «Trang chủ» hình ngôi nhà ở đầu hộp nhóm (máy tính). Cùng cỡ chạm 44 px với nút nhóm. */
+#clay-nav .cn-home{display:inline-grid;place-items:center;flex:none;width:44px;min-height:44px;border-radius:var(--clay-r-pill);color:var(--clay-sub)}
+#clay-nav .cn-home:hover{color:var(--clay-teal)}
+#clay-nav .cn-home.is-current{color:var(--clay-teal);background:var(--clay-card);box-shadow:0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)}
+#clay-nav .cn-home:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+#clay-nav .cn-g{position:relative}
+#clay-nav .cn-gbtn{display:inline-flex;align-items:center;gap:4px;min-height:44px;box-sizing:border-box;padding:0 10px;border:0;border-radius:var(--clay-r-pill);background:none;color:var(--clay-sub);font:inherit;cursor:pointer}
+#clay-nav .cn-gbtn:hover,#clay-nav .cn-gbtn[aria-expanded="true"]{color:var(--clay-teal)}
+#clay-nav .cn-gbtn.is-current{color:var(--clay-teal);background:var(--clay-card);box-shadow:0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)}
+#clay-nav .cn-gbtn:focus-visible,#clay-nav .cn-drop a:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+#clay-nav .cn-caret{width:7px;height:7px;margin-top:-3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+#clay-nav .cn-gbtn[aria-expanded="true"] .cn-caret{transform:rotate(225deg);margin-top:3px}
+#clay-nav .cn-drop{position:absolute;top:calc(100% + 12px);left:0;z-index:40;width:max-content;min-width:260px;max-width:min(360px,calc(100vw - 32px));padding:8px;border-radius:22px;background:var(--clay-card);box-shadow:0 24px 40px -14px rgba(110,70,30,.55),inset 0 4px 0 rgba(255,255,255,.9);white-space:normal}
+#clay-nav .cn-drop[hidden]{display:none}
+#clay-nav .cn-g:nth-last-child(-n+2) .cn-drop{left:auto;right:0}
+#clay-nav .cn-drop a{display:block;min-height:44px;box-sizing:border-box;padding:9px 14px;border-radius:16px;color:var(--clay-ink)}
+#clay-nav .cn-drop a:hover{background:var(--clay-tray)}
+#clay-nav .cn-drop a b{display:block;font-size:15px;font-weight:800}
+#clay-nav .cn-drop a span{display:block;margin-top:2px;font-size:13px;font-weight:600;line-height:1.35;color:var(--clay-sub)}
+#clay-nav .cn-drop a[aria-current="page"]{background:var(--clay-tray);box-shadow:inset 4px 0 0 var(--clay-teal)}
+@media (prefers-reduced-motion:reduce){#clay-nav .cn-caret{transition:none}}
+/* Màn 1 100–1 279 px: thu khoảng đệm để 5 nhóm và cụm nút bên phải vừa một hàng */
+/* 821–1 099 px: mục trang vào bảng ☰, cụm nút dạt về mép phải thanh (không dồn sát logo) */
+@media (min-width:821px) and (max-width:1099px){
+  #clay-nav .cn-right{grid-column:3}
+}
+/* Đệm nút nhóm 12 px (1 100–1 279 px: 8 px), khe mũi tên 4 px (02/12/2026): máy chỉ có phông dự phòng rộng (DejaVu Sans,
+   khi phông web chưa tải) vẫn đủ chỗ cho 5 nhóm tiếng Việt – trước đây thừa 14 px ở trang chủ, 18 px ở trang Trò chơi. */
+/* 06/12/2026: thêm nút ngôi nhà «Trang chủ» (44 px) vào hộp nhóm nên thu tiếp: đệm nút nhóm 10 px (1 100–1 279 px: 7 px),
+   bỏ khe giữa các nút trong hộp, cụm nút phải cách nhau 8 px (1 100–1 279 px: 6 px). Với DejaVu Sans vẫn đủ chỗ. */
+@media (min-width:1100px) and (max-width:1279px){
+  #clay-nav .cn-gbtn{padding:0 7px}
+  #clay-nav .cn-bar{gap:8px}
+  #clay-nav .cn-right{gap:6px}
+}
+/* Menu điện thoại một tầng (28/11/2026, rà UX trang chủ): ≤ 820 px bỏ hàng 2 (trước đây hai tầng cao ~150 px, dính suốt khi cuộn),
+   thay bằng nút ☰ mở bảng danh sách trang ngay dưới thanh. ≤ 440 px nút sáng/tối chuyển vào bảng cho đủ chỗ. */
+#clay-nav .cn-menu{display:none;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--clay-tray);color:var(--clay-ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--clay-tray-shadow)}
+#clay-nav .cn-menu[aria-expanded="true"]{background:var(--clay-ink);color:var(--clay-card)}
+#clay-nav .cn-menu:focus-visible,#clay-nav .cn-panel a:focus-visible,#clay-nav .cn-ptheme:focus-visible,#clay-nav .cn-preload:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+#clay-nav .cn-panel{position:absolute;left:16px;right:16px;top:calc(100% - 4px);z-index:30;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border-radius:var(--clay-r);background:var(--clay-card);box-shadow:0 24px 40px -14px rgba(110,70,30,.55),inset 0 4px 0 rgba(255,255,255,.9)}
+#clay-nav .cn-panel[hidden]{display:none}
+#clay-nav .cn-pgroup{margin-top:12px}
+#clay-nav .cn-ph{margin:0 4px 6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--clay-sub)}
+#clay-nav .cn-plinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+#clay-nav .cn-plinks a{display:flex;align-items:center;min-height:48px;box-sizing:border-box;padding:0 14px;border-radius:16px;background:var(--clay-tray);color:var(--clay-ink);font-size:15px;font-weight:700}
+#clay-nav .cn-plinks a[aria-current="page"]{background:var(--clay-ink);color:var(--clay-card)}
+#clay-nav .cn-pextra{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:2px dashed var(--clay-tray)}
+#clay-nav .cn-ptheme,#clay-nav .cn-preload,#clay-nav .cn-pextra a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 14px;border:0;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+/* Đặc tả 020: nhóm «Giao diện: Aqua / Đất sét» trong bảng ☰, dưới nút Sáng / tối */
+#clay-nav .cn-pmau{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0}
+#clay-nav .cn-pmau .cn-mau-nhan{font-size:13px;font-weight:700;color:var(--clay-sub);margin-right:4px}
+#clay-nav .cn-pmau .cn-mau{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;padding:0 16px;border:0;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--clay-tray-shadow)}
+#clay-nav .cn-pmau .cn-mau[aria-pressed="true"]{background:var(--clay-ink);color:var(--clay-card);box-shadow:none}
+#clay-nav .cn-pmau .cn-mau:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+#clay-nav .cn-papp{flex-basis:100%;margin:4px 2px 0;font-size:13px;font-weight:700;color:var(--clay-sub)}
+#clay-nav .cn-ptheme,#clay-nav .cn-preload{display:none}
+/* 02/12/2026 (đặc tả 017): ≤ 1 099 px thanh không đủ chỗ cho 5 nhóm cùng cụm nút bên phải, nên dùng nút ☰ như điện thoại */
+@media (max-width:1099px){
+  #clay-nav .cn-links{display:none}
+  #clay-nav .cn-menu{display:grid}
+  #clay-nav .cn-dlwrap{display:none}   /* lối tải app nằm trong bảng ☰ */
+  #clay-nav .cn-bar{min-height:58px}
+}
+@media (max-width:500px){
+  /* sáng/tối và làm mới trang (trang chủ) chuyển vào bảng ☰: thanh còn dư ≥ 20 px cả khi phông chữ máy khác rộng hơn */
+  #clay-nav .cn-theme,#clay-nav .cn-refresh{display:none}
+  #clay-nav .cn-ptheme{display:inline-flex}
+  #clay-nav .cn-preload:not([hidden]){display:inline-flex}
+}
+@media (max-width:340px){ #clay-nav .cn-menu{width:40px;height:40px} }
+@media (min-width:1100px){ #clay-nav .cn-panel{display:none !important} }
+/* Máy hẹp (≤440px): thêm nút sáng/tối nên khép khoảng cách và nút VI/EN cho vừa thanh nav */
+@media (max-width:440px){
+  #clay-nav .cn-bar{gap:8px;padding-left:14px}
+  #clay-nav .cn-right{gap:4px}
+  #clay-nav .cn-lang button{padding:7px 9px}
+}
+@media (max-width:360px){
+  #clay-nav .cn-brand{font-size:20px}
+  #clay-nav .cn-lang button{padding:6px 7px}
+  #clay-nav .cn-dl,#clay-nav .cn-theme{width:36px;height:36px}
+}
+/* Máy rất hẹp (≤340px): thu nút «Bắt đầu» để thanh nav không tràn ngang */
+@media (max-width:340px){
+  #clay-nav .cn-bar{gap:6px;padding-left:12px}
+  #clay-nav .cn-cta{padding:9px 9px;font-size:13.5px}
+  /* Nút ⬇ (tải app) ẩn ở máy rất hẹp – trang nào cũng còn nút Google Play riêng;
+     để nguyên thì nút «Bắt đầu» tràn khỏi thanh nav, cả trang lệch ngang như ảnh bị cắt. */
+  #clay-nav .cn-dlwrap{display:none}
+}
+@media (max-width:310px){
+  #clay-nav .cn-brand{font-size:18px}
+  #clay-nav .cn-lang button{padding:5px 6px}
+}
+
+/* ============================================================================
+   Chân trang đất sét (bơm bởi js/bizon-clay-footer.js)
+   ========================================================================== */
+#clay-footer{background:var(--clay-foot);color:var(--clay-foot-fg);margin-top:64px}
+#clay-footer .cf-wave{height:30px;background:radial-gradient(circle at 30px 0,var(--clay-bg) 29px,transparent 30px) 0 0/60px 30px repeat-x}
+#clay-footer .cf-inner{max-width:1200px;margin:0 auto;padding:28px 24px 40px;font-size:13px;line-height:1.6}
+#clay-footer .cf-top{display:grid;grid-template-columns:minmax(220px,1fr) 2.6fr;gap:32px;align-items:start}
+#clay-footer .cf-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#clay-footer .cf-brand p{margin:0;max-width:30ch;color:var(--clay-foot-fg)}
+#clay-footer .cf-logo{display:inline-flex;align-items:center;color:#fff;font-family:var(--clay-sans);font-weight:800;font-size:26px;letter-spacing:-.045em;line-height:1}
+#clay-footer .cf-o{position:relative;display:inline-block;width:.86em;height:.72em;border:.15em solid currentColor;border-radius:50%;margin:0 .02em 0 .04em}
+#clay-footer .cf-o::after{content:"";position:absolute;right:.06em;top:50%;width:.26em;height:.26em;margin-top:-.13em;border-radius:50%;background:var(--clay-gold)}
+#clay-footer .cf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+/* Chân trang chuẩn quốc tế (đặc tả 017, PR 2): mạng xã hội, đổi ngôn ngữ, hàng pháp lý */
+#clay-footer .cf-col summary{display:block;list-style:none;cursor:default}
+#clay-footer .cf-col summary::-webkit-details-marker{display:none}
+@media (max-width:560px){
+  #clay-footer nav.cf-cols{grid-template-columns:1fr;gap:0}   /* nav.: thắng quy tắc 2 cột ≤ 820 px đứng sau */
+  #clay-footer .cf-col{border-top:1px solid rgba(207,231,231,.16)}
+  #clay-footer .cf-col summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer}
+  #clay-footer .cf-col summary h4{margin:0}
+  #clay-footer .cf-col summary::after{content:"";width:8px;height:8px;margin-right:6px;border-right:2px solid #CFE7E7;border-bottom:2px solid #CFE7E7;transform:rotate(45deg)}
+  #clay-footer .cf-col[open] summary::after{transform:rotate(225deg)}
+  #clay-footer .cf-col[open]{padding-bottom:8px}
+  #clay-footer .cf-col summary:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+}
+#clay-footer .cf-social{display:flex;flex-wrap:wrap;gap:8px}
+#clay-footer .cf-lang{display:inline-flex;gap:4px;padding:4px;border-radius:var(--clay-r-pill);background:rgba(0,0,0,.18)}
+#clay-footer .cf-lang button{min-height:44px;padding:0 14px;border:0;border-radius:var(--clay-r-pill);background:none;color:var(--clay-foot-fg);font:inherit;font-weight:800;cursor:pointer}
+#clay-footer .cf-lang button[aria-pressed="true"]{background:#0B4A4F;color:var(--clay-foot-link)}
+#clay-footer .cf-lang button:focus-visible,#clay-footer a:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+/* Đặc tả 020: chọn giao diện Aqua / Đất sét ở chân trang (cùng dáng với nhóm ngôn ngữ) */
+#clay-footer .cf-mau{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px;padding:4px;border-radius:var(--clay-r-pill);background:rgba(0,0,0,.18);width:max-content;max-width:100%}
+#clay-footer .cf-mau .cn-mau-nhan{padding:0 10px 0 12px;font-weight:700;color:var(--clay-foot-fg)}
+#clay-footer .cf-mau button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:var(--clay-r-pill);background:none;color:var(--clay-foot-fg);font:inherit;font-weight:800;cursor:pointer}
+#clay-footer .cf-mau button[aria-pressed="true"]{background:#0B4A4F;color:var(--clay-foot-link)}
+#clay-footer .cf-mau button:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+#clay-footer .cf-legal-links{font-weight:700}
+@media (min-width:821px) and (max-width:1099px){ #clay-footer .cf-top{grid-template-columns:1fr} #clay-footer .cf-cols{grid-template-columns:repeat(3,minmax(0,1fr))} }
+#clay-footer .cf-cols h4{margin:0 0 8px;font-family:var(--clay-head);font-size:13px;font-weight:800;color:#CFE7E7;letter-spacing:.02em}
+#clay-footer .cf-cols a{display:flex;align-items:center;min-height:44px;padding:3px 0;color:var(--clay-foot-fg)}
+#clay-footer .cf-cols a:hover{color:var(--clay-foot-link)}
+#clay-footer .cf-gp{padding:8px 14px;border-radius:var(--clay-r-pill);background:#0B4A4F;color:var(--clay-foot-link);font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+#clay-footer .cf-gp:hover{color:var(--clay-foot-link)}
+/* Ba lối cài app (Google Play, Microsoft Store, iPhone – 25/12/2026): máy tính xếp dọc như trước; màn hẹp xếp ngang, tự xuống hàng */
+#clay-footer .cf-tai{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+@media (max-width:820px){ #clay-footer .cf-tai{flex-direction:row;flex-wrap:wrap;gap:10px 8px} }
+@media (max-width:480px){
+  #clay-footer .cf-tai .cf-gp{padding:8px 12px}
+  #clay-footer .cf-tai-pre{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+#clay-footer .cf-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(207,231,231,.16);display:flex;flex-direction:column;gap:8px}
+#clay-footer .cf-legal{display:flex;flex-wrap:wrap;gap:0 18px;font-size:13.5px}   /* ≥ 13 px (rà UX 28/11/2026) */
+#clay-footer .cf-legal a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay-foot-link);text-decoration:underline;text-underline-offset:3px}
+#clay-footer .cf-dis{font-size:13px;color:#7FA9AA}
+@media (max-width:820px){
+  #clay-footer .cf-top{grid-template-columns:1fr;gap:24px}
+  #clay-footer .cf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+}
+
+/* Vùng chạm ≥ 44 px (rà soát đợt 3, 07/11/2026). Nút tròn và VI/EN giữ cỡ nhìn 40 px (36 px ở ≤ 360 px) để thanh nav
+   không tràn ngang; chỉ nới VÙNG CHẠM bằng một lớp vô hình quanh nút. Chân trang: logo và nút Google Play cao đủ 44 px. */
+#clay-nav .cn-dl,#clay-nav .cn-theme,#clay-nav .cn-refresh,#clay-nav .cn-lang button{position:relative}
+#clay-nav .cn-dl::after,#clay-nav .cn-theme::after,#clay-nav .cn-refresh::after{content:"";position:absolute;inset:-2px;border-radius:50%}
+/* VI/EN nằm sát nhau: chỉ nới theo chiều dọc (40 → 44), chiều ngang giữ nguyên để hai nút không giành vùng chạm của nhau */
+#clay-nav .cn-lang button::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px}
+@media (max-width:360px){#clay-nav .cn-dl::after,#clay-nav .cn-theme::after{inset:-4px}}
+#clay-footer .cf-logo,#clay-footer .cf-gp{min-height:44px;box-sizing:border-box}
+#clay-footer .cf-gp{display:inline-flex;align-items:center}
+
+/* ============================================================================
+   Hero đất sét dùng chung (mặt trời tia, nhân vật nổi, sóng teal dưới chân)
+   ========================================================================== */
+.clay-hero{position:relative;overflow:hidden;margin:28px 0 48px;border-radius:40px;background:var(--clay-cream-deep);box-shadow:inset 0 -10px 0 rgba(140,80,20,.1),inset 0 6px 0 rgba(255,255,255,.7),0 30px 44px -30px rgba(110,70,30,.6)}
+.clay-hero .sun{position:absolute;right:-8%;top:-34%;width:min(520px,60%);aspect-ratio:1;border-radius:50%;background:url(../assets/brand/trong-dong.svg) center/contain no-repeat;opacity:.85;pointer-events:none}
+.clay-hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px) 0}
+.clay-hero .htext{padding-bottom:clamp(28px,5vw,64px)}
+.clay-hero h1{margin:18px 0 0;font-size:clamp(40px,5.4vw,68px);text-wrap:balance}
+.clay-hero .lead{margin:18px 0 0;max-width:34em;font-size:17px;line-height:1.65;color:var(--clay-sub);text-wrap:pretty}
+.clay-hero .art{position:relative;margin-bottom:26px}
+.clay-hero .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35));animation:clayFloat 6s ease-in-out infinite}
+.clay-hero .art.sq{width:min(30vw,280px);aspect-ratio:1/1}
+.clay-hero .art.tall{width:min(24vw,220px);aspect-ratio:3/4}
+.clay-hero .wave{position:relative;z-index:3;height:44px;margin-top:-44px;background:radial-gradient(circle at 36px 0,transparent 35px,var(--clay-teal-2) 36px) 0 0/72px 36px repeat-x,linear-gradient(var(--clay-teal-2),var(--clay-teal-2)) 0 36px/100% 100% no-repeat}
+@media (max-width:560px){.clay-hero .grid{grid-template-columns:1fr}.clay-hero .art{display:none}}
+/* Chữ hero luôn đọc được khi trống đồng nằm dưới (màn 560–1100px, kể cả điện
+   thoại bật «trang cho máy tính»): quầng nền kem quanh chữ, trống nhỏ và nhạt hơn. */
+.clay-hero h1,.clay-hero .lead{text-shadow:0 0 3px var(--clay-cream-deep),0 0 10px var(--clay-cream-deep),0 0 18px var(--clay-cream-deep)}
+@media (max-width:1100px){.clay-hero .sun{width:min(420px,50%);top:-28%;opacity:.5}}
+
+@keyframes clayFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.clay *{animation:none!important}}
+/* 19/12/2026: thầy Tu Phan ở các trang con dùng ảnh gốc, chỉ đung đưa rất nhẹ quanh gót chân, không tờ tranh động (tờ cũ thấp 384 px,
+   tay chạm mép ô bị cắt, miệng mấp máy). Giống trang chủ ngày 17/12. */
+@keyframes bzTuNhe{0%,100%{rotate:-.6deg;scale:1 1}50%{rotate:.6deg;scale:1 1.006}}
+.clay-hero .art img.tu-dung-nhe,img.tu-dung-nhe{transform-origin:50% 100%;animation:bzTuNhe 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.clay-hero .art img.tu-dung-nhe,img.tu-dung-nhe{animation:none}}
+/* 25/12/2026 (chị gửi ảnh chụp điện thoại: Lumina ở trang Universe răng cưa): tờ tranh động cao 384 px bị phóng 3 lần trong thẻ lớn.
+   Thẻ ấy dùng ảnh gốc nét (cao 805 px), đung đưa nhẹ như thầy Tu Phan ở thẻ bên cạnh; lệch nhịp 2 giây để hai người không lắc cùng lúc. */
+img.nv-dung-nhe{transform-origin:50% 100%;animation:bzTuNhe 6s ease-in-out -2s infinite}
+@media (prefers-reduced-motion:reduce){img.nv-dung-nhe{animation:none}}
+
+/* Tạm ẩn CHỮ trong lúc bizon-clay-i18n.js đổi chữ gốc VI sang EN (class do
+   js/bizon-boot.js gắn, tự gỡ sau khi dịch hoặc sau 1,5 giây) – tránh nháy VI→EN.
+   Chỉ làm chữ trong suốt: nền, khối và ảnh vẫn vẽ ngay nên trang không trắng,
+   bố cục không nhảy và ảnh hero vẫn hiện sớm. */
+html.clay-lang-wait body,html.clay-lang-wait body *,html.clay-lang-wait body ::before,html.clay-lang-wait body ::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+
+/* ============================================================================
+   Bản tối «đất sét đêm» – <html data-theme="dark"> do js/bizon-boot.js đặt.
+   Chỉ cho trang web: game có data-default-lang="vi" và tự lo giao diện của mình
+   (vd ben-phu-sa.html có bản tối riêng) nên bị loại bằng :not(...).
+   Nền nâu đêm ấm, thẻ là khối đất sét tối có viền sáng nhẹ, giữ teal/cam
+   thương hiệu nhưng nâng độ sáng (chữ thường ≥ 4.5:1). Bản in luôn sáng.
+   ========================================================================== */
+@media screen{
+:root[data-theme="dark"]:not([data-default-lang="vi"]){
+  color-scheme:dark;
+  --clay-bg:#1E1915;        /* nền nâu đêm */
+  --clay-card:#2B241E;      /* khối đất sét tối */
+  --clay-tray:#16120F;      /* khay chìm */
+  --clay-cream-deep:#302820;/* khối hero */
+  --clay-ink:#F7ECDD;
+  --clay-ink-2:#EADCC8;
+  --clay-sub:#CDBBA5;
+  --clay-teal:#5EC4D6;      /* teal nâng sáng: chữ/liên kết và nền nút (chữ sẫm) */
+  --clay-teal-2:#17606B;
+  --clay-orange:#F08A45;
+  --clay-gold:#FDB24A;
+  --clay-accent:#F29A62;
+  --clay-c1:#1D4E55; --clay-c2:#5A4319; --clay-c3:#5A2D38; --clay-c4:#234B3C; --clay-c5:#1F3B3F;
+  --clay-amber-soft:#4E3A16; --clay-mint-soft:#234B3C; --clay-peach-soft:#5A3220;
+  --clay-foot:#0C2427; --clay-foot-fg:#A9D0D0; --clay-foot-link:#FFD58A;
+  --clay-on-teal:#062A30; --clay-on-orange:#1E1915;
+  /* Bóng đất sét đêm: mép trên sáng nhẹ + viền mảnh thay cho vệt trắng */
+  --clay-shadow:inset 0 -9px 0 rgba(0,0,0,.28), inset 0 2px 0 rgba(255,236,210,.10), 0 0 0 1px rgba(255,230,200,.08), 0 26px 36px -24px rgba(0,0,0,.8);
+  --clay-shadow-sm:inset 0 -6px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,236,210,.08), 0 0 0 1px rgba(255,230,200,.07), 0 14px 22px -18px rgba(0,0,0,.8);
+  --clay-btn-shadow:inset 0 -5px 0 rgba(0,0,0,.22), inset 0 3px 0 rgba(255,255,255,.25);
+  --clay-tray-shadow:inset 0 3px 6px rgba(0,0,0,.45);
+  /* Bóng thay thế cho các khối viết cứng vệt trắng mép trên trong trang:
+     box-shadow:var(--clay-night-shadow,<bóng sáng>) – bản sáng không định nghĩa biến này */
+  --clay-night-shadow:inset 0 -6px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,236,210,.10), 0 0 0 1px rgba(255,230,200,.08), 0 18px 28px -20px rgba(0,0,0,.8);
+  --clay-glass:#2B241E; --clay-glass-dac:rgba(43,36,30,.92);
+  background:var(--clay-bg);
+}
+/* === Aqua Splash 2027 – bản tối (bắt đầu) – đặc tả 020, PR 2, 04/12/2026 ===
+   Giao diện Aqua (mặc định) ở chế độ tối: nền xanh đêm #0B1C1E, thẻ #10272A, mực #E4F2F2, xanh nhấn #85CED1,
+   cùng bộ với bản tối của jemappellehuong.com. Chọn «Đất sét» thì khối này tắt và trang về «đất sét đêm» ở trên.
+   Giữ cam, nghệ, chữ cam, --clay-c2..c4 của bản đêm (chị chọn giữ cam nhấn); bóng đổi ánh kem sang ánh xanh.
+   Độ ưu tiên (0,4,1) thắng luật đêm (0,3,0). Tương phản đo: chữ #E4F2F2 13,6 và chữ phụ #9DBDBE 7,77 trên thẻ #10272A
+   (không dùng #93B3B4 của JMH: trên ô #1A4950 của trang Học thuật chỉ 4,42, #9DBDBE được 4,95);
+   chữ trắng trên --clay-teal-2 #1A5E62 7,44; chữ #062A30 trên nút #85CED1 8,5. */
+html:not([data-bang-mau="dat-set"])[data-theme="dark"]:not([data-default-lang="vi"]):not([data-giu-mau]){
+  --clay-bg:#0B1C1E;--clay-card:#10272A;--clay-tray:#081517;--clay-cream-deep:#143235;
+  --clay-ink:#E4F2F2;--clay-ink-2:#CFE5E5;--clay-sub:#9DBDBE;
+  --clay-teal:#85CED1;--clay-teal-2:#1A5E62;
+  --clay-c1:#164448;--clay-c5:#143235;--clay-mint-soft:#183C3E;
+  --clay-foot:#06171A;--clay-foot-fg:#A9DEE0;--clay-foot-link:#FFD58A;
+  --clay-on-teal:#062A30;
+  --clay-shadow:inset 0 -9px 0 rgba(0,0,0,.30), inset 0 2px 0 rgba(200,240,240,.08), 0 0 0 1px rgba(190,235,235,.08), 0 26px 36px -24px rgba(0,0,0,.8);
+  --clay-shadow-sm:inset 0 -6px 0 rgba(0,0,0,.26), inset 0 1px 0 rgba(200,240,240,.07), 0 0 0 1px rgba(190,235,235,.07), 0 14px 22px -18px rgba(0,0,0,.8);
+  --clay-tray-shadow:inset 0 3px 6px rgba(0,0,0,.5);
+  --clay-night-shadow:inset 0 -6px 0 rgba(0,0,0,.26), inset 0 1px 0 rgba(200,240,240,.08), 0 0 0 1px rgba(190,235,235,.08), 0 18px 28px -20px rgba(0,0,0,.8);
+  --clay-glass:#10272A;--clay-glass-dac:rgba(16,39,42,.92);
+}
+/* === Aqua Splash 2027 – bản tối (hết) === */
+/* 06/12/2026: bản đồ Việt Nam chìm (#vn-map, js/site-vnmap.js, z-index:-1) phải hiện ở cả chế độ tối (chị dặn giữ bản đồ trên toàn web).
+   Ở chế độ tối <html> có nền riêng, nên nền của <body> không còn là nền của cả khung trang mà vẽ đè lên bản đồ.
+   Trang nào có bản đồ thì bỏ nền của <html>: nền <body> (cùng màu) lại thành nền khung trang và bản đồ hiện phía trên nó.
+   Trình duyệt chưa hỗ trợ :has() thì bỏ qua luật này, trang vẫn như cũ. */
+:root[data-theme="dark"]:not([data-default-lang="vi"]):has(> body.clay > #vn-map){background:transparent}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) .clay a:hover{color:var(--clay-ink)}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) .clay-eyebrow{color:#F5C98A;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 1px rgba(255,230,200,.08)}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) .clay-field{box-shadow:inset 3px 4px 8px rgba(0,0,0,.45),inset -2px -2px 4px rgba(255,236,210,.05),0 0 0 1px rgba(255,230,200,.08)}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) #clay-nav .cn-bar{box-shadow:0 18px 30px -16px rgba(0,0,0,.7),inset 0 -6px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,236,210,.10),0 0 0 1px rgba(255,230,200,.08)}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) #clay-nav a[aria-current="page"]{box-shadow:0 4px 8px -4px rgba(0,0,0,.6),inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 1px rgba(255,230,200,.08)}
+/* Giao diện tối (02/12/2026): teal nâng sáng #5EC4D6 nên biểu tượng trắng trên viên teal chỉ đạt 2:1 → dùng ký hiệu sẫm */
+:root[data-theme="dark"]:not([data-default-lang="vi"]) .clay-link-i:not(.emoji){color:#062A2E}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) #clay-nav .cn-dlmenu{box-shadow:0 18px 30px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,230,200,.10)}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) #clay-nav .cn-drop,:root[data-theme="dark"]:not([data-default-lang="vi"]) #clay-nav .cn-panel{box-shadow:0 18px 30px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,230,200,.10)}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) #clay-nav .cn-gbtn.is-current{box-shadow:0 4px 8px -4px rgba(0,0,0,.6),inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 1px rgba(255,230,200,.08)}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) #clay-footer .cf-cols h4{color:#DDEFEF}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) #clay-footer .cf-dis{color:#93B9BA}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) .clay-hero{box-shadow:inset 0 -10px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,236,210,.10),0 0 0 1px rgba(255,230,200,.08),0 30px 44px -30px rgba(0,0,0,.8)}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) .clay-hero .sun{opacity:.35}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) .clay-hero .art img{filter:drop-shadow(0 18px 14px rgba(0,0,0,.55))}
+
+/* --- Màu viết cứng trong style="" (HTML và chuỗi do JS dựng): đổi theo bảng đêm.
+   style="" thắng mọi luật nên phải !important. --- */
+/* nền kem / trắng / pastel → khối đất sét tối cùng tông (ô ảnh nền #FFFFFF giữ trắng
+   vì ảnh dùng mix-blend-mode:multiply) */
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#fff;" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#FFFBF4" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:rgba(255,251,244" i]{background:var(--clay-card)!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#FBF4E8" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#FFF3DA" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#F3E6CF" i]{background:var(--clay-cream-deep)!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#FDE1CE" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#FDEBD9" i]{background:#5A3220!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#FBD9E0" i]{background:var(--clay-c3)!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#E6D5B5" i]{background:#4A3D2C!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#DDF1E4" i]{background:var(--clay-c4)!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:#FFD58A" i]{background:var(--clay-c2)!important}
+/* chữ sẫm viết cứng → chữ sáng cùng tông */
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#03474F" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#03343A" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#123B3E" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#033337" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#0F5C4E" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#123B2E" i]{color:#BFE6EA!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#7A4A0E" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#7A4A12" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#5A3A08" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#4A3008" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#4A3A20" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#3B1A06" i]{color:#F5D29A!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#5A2608" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#8A3A0C" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#A8461A" i]{color:#F6B48C!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#7A2338" i],
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#5B2232" i]{color:#F5BFCB!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#6B7F80" i]{color:#B5C4C4!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="color:#006687" i]{color:var(--clay-teal)!important}
+/* nút/khối nền teal có chữ trắng: teal đêm sáng hơn nên chữ chuyển sẫm */
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:var(--clay-teal)"][style*="color:#fff"]{color:var(--clay-on-teal)!important}
+/* khối nền mực (dải tối trong trang sáng) → teal đêm sâu, giữ chữ sáng */
+:root[data-theme="dark"]:not([data-default-lang="vi"]) [style*="background:var(--clay-ink)"]{background:#0F3034!important}
+/* nền nghệ/cam vẫn sáng ở bản tối → chữ sẫm (kể cả con có màu chữ viết cứng) */
+:root[data-theme="dark"]:not([data-default-lang="vi"]) :is([style*="background:var(--clay-gold)"],[style*="background:#FDA127" i],[style*="background:var(--clay-orange)"]){color:#1E1915!important}
+:root[data-theme="dark"]:not([data-default-lang="vi"]) :is([style*="background:var(--clay-gold)"],[style*="background:#FDA127" i],[style*="background:var(--clay-orange)"]) [style*="color:"]{color:inherit!important}
+}
+
+/* Mũi tên đất sét (19/11/2026): thay dấu «→» trong liên kết và nút trên các trang clay (js/bizon-clay-nav.js gắn vào) */
+.clay-go{display:inline-block;flex:none;width:1.15em;height:1.15em;margin-left:.3em;vertical-align:-.2em;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55) 0 18%,transparent 19%) no-repeat,var(--clay-teal,#006687);
+  box-shadow:inset 0 -.12em 0 rgba(0,0,0,.22),inset 0 .08em 0 rgba(255,255,255,.35),0 .1em .18em rgba(3,51,55,.35);position:relative}
+.clay-go::after{content:"";position:absolute;inset:0;background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12h10M12 7l5 5-5 5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/62% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12h10M12 7l5 5-5 5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/62% no-repeat}
+a:hover .clay-go,button:hover .clay-go{transform:translateX(2px)}
+.clay-go{transition:transform .15s}
+@media (prefers-reduced-motion:reduce){.clay-go{transition:none}a:hover .clay-go,button:hover .clay-go{transform:none}}
+@media screen{:root[data-theme="dark"] .clay-go::after{background:#03292C}}
+@media print{.clay-go{box-shadow:none}}
+
+/* Viên liên kết đất sét (20/11/2026, chị góp ý các dòng liên kết trơn «▶ …», «… →» trông xấu): biểu tượng tròn + chữ trong
+   một viên có nền, cùng kiểu hai lối phụ dưới ba cửa trang chủ. Dùng: <a class="clay-link"><span class="clay-link-i" aria-hidden="true">▶</span><span>Chữ</span></a> */
+.clay-link,body.clay a.clay-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:48px;padding:6px 16px 6px 6px;border-radius:20px;background:var(--clay-card);color:var(--clay-ink);font-weight:800;font-size:15px;line-height:1.3;text-decoration:none;text-align:left;box-shadow:var(--clay-night-shadow,inset 0 -4px 0 rgba(110,70,30,.1),inset 0 3px 0 rgba(255,255,255,.9),0 10px 18px -12px rgba(110,70,30,.5));transition:transform .15s}
+.clay-link:hover{transform:translateY(-2px);color:var(--clay-ink)}
+.clay-link:focus-visible{outline:3px solid var(--clay-teal);outline-offset:3px}
+.clay-link-i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--clay-teal,#006687);color:#fff;font-size:13px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
+.clay-link-i.play{padding-left:2px}
+.clay-link-i.emoji{background:var(--clay-c2);font-size:18px}
+.clay-link-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.clay-link{transition:none}.clay-link:hover{transform:none}}
+
+/* ===== Tiếp cận (23/11/2026, rà bằng axe-core 4.10, WCAG 2.2 AA; xem tiep-can.html) =====
+   1.4.1: liên kết nằm giữa đoạn văn phải phân biệt được không chỉ bằng màu → gạch chân.
+   1.4.3: chữ xám nhạt viết thẳng trong style (#6B7F80) chỉ đạt 3,9–4,1:1 trên nền kem → sẫm hơn một bậc.
+   1.4.11 và chế độ tương phản cao: bóng đổ bị trình duyệt bỏ → thẻ và nút có viền hệ thống.
+   2.3.3: «giảm chuyển động» thì nút không lún khi bấm. */
+:where(main, .clay) :is(p, li, td, dd) > a:not([class]){text-decoration:underline;text-underline-offset:2px}
+:root:not([data-theme="dark"]) [style*="color:#6B7F80" i]{color:#5E7172!important}
+.clay-card,.clay-card-sm{outline:1px solid rgba(110,70,30,.10);outline-offset:-1px}
+@media (forced-colors:active){
+  .clay-card,.clay-card-sm,.clay-btn,.clay-eyebrow,.bc-stat,#clay-nav .cn-bar{border:2px solid CanvasText;forced-color-adjust:auto}
+  .clay-btn:focus-visible,.clay :focus-visible{outline:3px solid Highlight}
+}
+@media (prefers-reduced-motion:reduce){.clay-btn,.clay-btn:active{transition:none;transform:none}}
+
+/* Danh sách do JS vẽ (Tin tức, Hỏi đáp): giữ một màn tới khi vẽ xong để chân trang không bị đẩy trong khung nhìn. */
+[data-cho-ve]{min-height:100vh}
+/* Dải «Tiếp tục hành trình» (đặc tả 022, PR 4; js/tiep-tuc.js) */
+.bz-tiep-tuc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;max-width:1160px;margin:18px auto 0;padding:14px 18px;border-radius:26px;background:var(--clay-card);border:2px solid var(--clay-teal);box-shadow:inset 0 -5px 0 rgba(110,70,30,.08)}
+.bz-tiep-tuc[hidden]{display:none}
+.bz-tt-i{font-size:28px;line-height:1}
+.bz-tt-text{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.bz-tt-k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-teal)}
+.bz-tt-d{font-size:16px;line-height:1.45;color:var(--clay-ink);overflow-wrap:anywhere}
+.bz-tt-nut{display:flex;flex-wrap:wrap;gap:10px}
+.clay .bz-tt-choi,.clay .bz-tt-xem{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:16px;font:800 15px var(--clay-head)}
+.clay .bz-tt-choi{background:var(--clay-orange);color:var(--clay-on-orange);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.clay .bz-tt-xem{background:var(--clay-tray);color:var(--clay-ink);box-shadow:inset 0 -4px 0 rgba(110,70,30,.12)}
+@media (max-width:560px){ .bz-tiep-tuc{margin:14px 16px 0} }
+
+/* Ô «Trích dẫn trang này» (đặc tả 022, PR 3; js/trich-dan.js) */
+.trich-dan{max-width:1160px;margin:32px auto 48px;padding:0 20px}
+.trich-dan details{border-radius:24px;background:var(--clay-card);padding:4px 18px;box-shadow:inset 0 -6px 0 rgba(110,70,30,.08)}
+.trich-dan summary{min-height:48px;display:flex;align-items:center;font:800 17px var(--clay-head);cursor:pointer}
+.td-dong{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:10px;align-items:start;margin:10px 0}
+.td-nhan{font:800 13px var(--clay-head);color:var(--clay-teal);padding-top:10px}
+.trich-dan pre{margin:0;padding:10px 12px;border-radius:14px;background:var(--clay-tray);font:14px/1.55 var(--clay-sans);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--clay-ink)}
+.clay .td-chep{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:var(--clay-teal);color:var(--clay-on-teal);font:800 14px var(--clay-head);cursor:pointer}
+.td-bao{margin:0;min-height:1.2em;font-size:13px;font-weight:700;color:var(--clay-teal)}
+.td-ghi{margin:6px 0 14px;font-size:13px;color:var(--clay-sub)}
+@media (max-width:560px){ .trich-dan{padding:0 16px} .td-dong{grid-template-columns:1fr} .td-nhan{padding-top:0} .clay .td-chep{justify-self:start} }
+
+/* 05/12/2026 (đặc tả 022, PR 6): lời mời chơi ở cuối trang (hoi-dap, bang-chung, khi-hau-dau-tu). Màu cố định để đủ tương phản cả bản tối. */
+.moi-choi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;margin:28px 0;padding:22px 24px;border-radius:28px;background:#FFE3A8;color:#033337;box-shadow:inset 0 -8px 0 rgba(110,70,30,.12)}
+.moi-choi>div{flex:1 1 280px;min-width:0}
+.moi-choi .moi-choi-k{margin:0 0 4px;font:800 13px var(--clay-head);letter-spacing:.1em;text-transform:uppercase;color:#7A3A0C}
+.moi-choi .moi-choi-p{margin:0;font-size:16px;line-height:1.6;color:#033337}
+.moi-choi .moi-choi-nut{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;background:#033337;color:#FFF8EC;font:800 15px var(--clay-head);text-decoration:none}
+.moi-choi .moi-choi-nut:focus-visible{outline:3px solid #E8762D;outline-offset:3px}
