@@ -43,9 +43,26 @@ Tân Lộc được công nhận là xã đảo theo Quyết định 3972/QĐ-UB
 
 | | |
 |---|---|
+| 🌐 Trang CHAM · CHAM site | <https://cham.jemappellehuong.com/> |
 | 📘 Tình huống giảng dạy · Teaching case | <https://bizonland.com/cham-homestay.html> |
 | 🗄️ Lưu trữ Zenodo · Archive | <https://doi.org/10.5281/zenodo.23720576> |
 | 👤 Trang cá nhân · Personal site | <https://jemappellehuong.com> |
+
+## 🌐 Trang web · Website
+
+Kho này chứa trọn bộ học liệu CHAM (11 trang: câu chuyện một ngày, trò chơi nhà sáng lập, thẩm định kế hoạch,
+bộ công cụ, bài giảng, Đấu trường Tân Lộc…) và tự chạy ở <https://cham.jemappellehuong.com/>, không cần
+bizonland.com. Thanh điều hướng và chân trang vẫn là của BizOn và dẫn về bizonland.com.
+
+Các trang được dựng từ thư mục `cham/` của bizonland.com bằng một lệnh; **đừng sửa tay** các tệp `*.html`,
+`js/`, `css/`, `assets/` ở đây, vì lần đồng bộ sau sẽ ghi đè:
+
+```bash
+python3 scripts/dong-bo-tu-bizon.py /duong/dan/toi/ban-dung-bizonland
+```
+
+*This repository holds the complete CHAM teaching kit and runs on its own at cham.jemappellehuong.com. The pages
+are generated from the `cham/` folder of bizonland.com by the script above; do not edit them by hand.*
 
 ## 📚 Trích dẫn · Cite
 
@@ -68,6 +85,10 @@ Thông tin trích dẫn máy đọc được nằm trong [`CITATION.cff`](CITATI
 - Tên và dấu hiệu CHAM, kế hoạch kinh doanh đầy đủ: bảo lưu mọi quyền. *All rights reserved. Tous droits réservés.*
 - Phần mô tả công khai trong kho này: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
   (ghi tên tác giả, phi thương mại, không sửa đổi).
+
+- Các trang web, hình ảnh, video và mã của bộ học liệu (mọi tệp ngoài `README.md` và `CITATION.cff`): bảo lưu
+  mọi quyền, **không** thuộc giấy phép CC ở trên. *The site pages, images, video and code are all rights
+  reserved and are not covered by the CC licence above.*
 
 Kế hoạch kinh doanh đầy đủ, số liệu tài chính và tài liệu nội bộ không được công bố trong kho này. BizOn dùng nội
 dung tình huống theo giấy phép không độc quyền của các tác giả. Muốn trích dẫn hoặc sử dụng, xin liên hệ tác giả.
